@@ -403,7 +403,7 @@ void CalculateSpotCams()
 			}
 
 			cs >>= 1;
-			sp = cp - (cs << 1);
+			sp = cp - ((cs & -2) << 1);
 
 			if (sp < 0)
 				sp = 0;
@@ -417,9 +417,9 @@ void CalculateSpotCams()
 				current_spline_position = cp;
 		}
 
-		if (cp < 0)
+		if (current_spline_position < 0)
 			current_spline_position = 0;
-		else if (cp > 0x10000)
+		else if (current_spline_position > 0x10000)
 			current_spline_position = 0x10000;
 	}
 	else if (!spotcam_timer)
@@ -739,6 +739,7 @@ void CalculateSpotCams()
 						camera_ytarget[3] = camera.target.y;
 						camera_ztarget[3] = camera.target.z;
 						camera_fov[3] = CurrentFov;
+						camera_roll[3] = 0;
 						camera_speed[3] = camera_speed[1] >> 1;
 						memcpy(&camera, &backup, sizeof(CAMERA_INFO));
 						phd_LookAt(backup.pos.x, backup.pos.y, backup.pos.z, backup.target.x, backup.target.y, backup.target.z, (short)croll);
