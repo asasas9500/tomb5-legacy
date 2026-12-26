@@ -3160,13 +3160,13 @@ void lara_as_duck(ITEM_INFO* item, COLL_INFO* coll)
 
 	if (input & IN_FORWARD || input & IN_BACK)
 	{
-		if ((input & IN_DUCK || lara.keep_ducked && lara.water_status != LW_WADE) && lara.gun_status == LG_NO_ARMS)
+		if ((input & IN_DUCK || lara.keep_ducked) && lara.water_status != LW_WADE && lara.gun_status == LG_NO_ARMS)
 		{
 			if (!(room[room_num].flags & ROOM_UNDERWATER))
 			{
-				if (lara_item->anim_number == ANIM_DUCKBREATHE || lara_item->anim_number == 245)
+				if (item->anim_number == ANIM_DUCKBREATHE || item->anim_number == 245)
 				{
-					if (!(input & (IN_B | IN_DRAW)))
+					if (!(input & (IN_FLARE | IN_DRAW)))
 					{
 						if (lara.gun_type != WEAPON_FLARE || lara.flare_age < 900 && lara.flare_age)
 						{

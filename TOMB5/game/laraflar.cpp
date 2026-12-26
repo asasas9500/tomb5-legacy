@@ -24,7 +24,7 @@ void FlareControl(short item_number)
 
 	flare = &items[item_number];
 
-	if (flare->fallspeed == 0)
+	if (!flare->fallspeed)
 	{
 		flare->pos.x_rot = 0;
 		flare->pos.z_rot = 0;
@@ -236,7 +236,7 @@ void DoFlareInHand(long flare_age)
 		if (lara.gun_status == LG_NO_ARMS)
 			lara.gun_status = LG_UNDRAW_GUNS;
 	}
-	else if (lara.flare_age != 0)
+	else if (lara.flare_age)
 		lara.flare_age++;
 }
 
